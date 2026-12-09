@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="640" viewBox="0 0 360 640" role="img" aria-labelledby="title description">
+  <!-- PLACEHOLDER - REPLACE IN LATER PHASE. Canvas: 360x640 viewBox units. -->
+  <title id="title">Body meridian map placeholder</title>
+  <desc id="description">Temporary non-clinical silhouette and illustrative pathways for the later map screen.</desc>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M180 64c-27 0-46 22-46 49 0 19 8 32 20 41-7 17-22 25-38 34-18 10-29 27-32 52l-12 112c-2 18 8 33 23 34 14 1 23-10 26-27l14-83 9-10-5 115-19 174c-2 19 9 32 24 33 14 1 23-10 26-26l17-148 17 148c2 16 12 27 26 26 15-1 26-14 24-33l-19-174-5-115 9 10 14 83c3 17 12 28 26 27 15-1 25-16 23-34l-12-112c-3-25-14-42-32-52-16-9-31-17-38-34 12-9 20-22 20-41 0-27-19-49-46-49Z" fill="#E8E6DE" stroke="#8FA89B" stroke-width="5"/>
+    <path d="M163 203c-11 60-8 116 5 164 5 18 8 39 12 62M197 203c11 60 8 116-5 164-5 18-8 39-12 62" stroke="#1B4D3E" stroke-width="5"/>
+    <path d="M156 231c-19 32-19 69-2 101M204 231c19 32 19 69 2 101" stroke="#E08E55" stroke-width="4"/>
+  </g>
+  <text x="180" y="620" fill="#626963" font-family="system-ui, sans-serif" font-size="13" text-anchor="middle">PLACEHOLDER • REPLACE IN LATER PHASE</text>
+</svg>

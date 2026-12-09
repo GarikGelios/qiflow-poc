@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 192 192" role="img" aria-labelledby="title description">
+  <!-- PLACEHOLDER - REPLACE IN LATER PHASE. Canvas: 192x192. -->
+  <title id="title">QiFlow app icon placeholder</title>
+  <desc id="description">Placeholder icon; replace with finalized QiFlow branding.</desc>
+  <rect width="192" height="192" rx="40" fill="#F5F3EC"/>
+  <path d="M96 148C54 127 49 81 96 37c37 28 45 63 18 94-7 8-12 13-18 17Z" fill="#1B4D3E"/>
+  <path d="M96 139c-2-29 6-54 25-74M96 112c-12-11-24-17-37-19" fill="none" stroke="#B8D1C4" stroke-linecap="round" stroke-width="6"/>
+</svg>

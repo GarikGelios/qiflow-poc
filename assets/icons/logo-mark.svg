@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-labelledby="title description">
+  <!-- PLACEHOLDER - REPLACE IN LATER PHASE. Canvas: 64x64. -->
+  <title id="title">QiFlow logo mark placeholder</title>
+  <desc id="description">Temporary leaf mark for the QiFlow PoC interface.</desc>
+  <path d="M32 57C17 49 15 32 32 12c14 12 18 25 8 38-3 3-5 5-8 7Z" fill="#1B4D3E"/>
+  <path d="M32 53c-1-12 3-23 10-32M32 42c-4-5-9-8-15-9" fill="none" stroke="#B8D1C4" stroke-linecap="round" stroke-width="3"/>
+</svg>
