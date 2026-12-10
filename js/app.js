@@ -1,4 +1,5 @@
 import { getState, setActiveScreen } from "./store.js";
+import { renderCamera } from "./views/view-camera.js";
 import { renderDiagnoses } from "./views/view-diagnoses.js";
 import { renderHub } from "./views/view-hub.js";
 import { renderIntake } from "./views/view-intake.js";
@@ -12,6 +13,7 @@ const SCREEN_TITLES = {
 };
 const VALID_SCREENS = new Set(["intake", ...Object.keys(SCREEN_TITLES)]);
 const appRoot = document.querySelector("#app");
+let activeViewCleanup = null;
 
 if (!appRoot) {
   throw new Error("QiFlow app root #app was not found.");
@@ -58,6 +60,10 @@ function renderPlaceholder(screen) {
 }
 
 function renderScreen(screen) {
+  if (activeViewCleanup) {
+    activeViewCleanup();
+    activeViewCleanup = null;
+  }
   setActiveScreen(screen);
   if (screen === "intake") {
     renderIntake(appRoot, {
@@ -77,6 +83,13 @@ function renderScreen(screen) {
       onBack: () => navigateTo("diagnoses"),
       onStartEarScan: () => navigateTo("camera"),
       onViewMap: () => navigateTo("map")
+    });
+    return;
+  }
+  if (screen === "camera") {
+    activeViewCleanup = renderCamera(appRoot, {
+      onCancel: () => navigateTo("hub"),
+      onCaptured: () => navigateTo("analysis")
     });
     return;
   }

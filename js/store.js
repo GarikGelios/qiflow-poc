@@ -27,6 +27,8 @@ const STEP_BY_SCREEN = {
   analysis: 4,
   map: 4
 };
+const VALID_FACING_MODES = new Set(["environment", "user"]);
+const VALID_CAPTURE_SOURCES = new Set(["camera", "gallery"]);
 
 export const initialState = {
   currentStep: 1,
@@ -39,6 +41,8 @@ export const initialState = {
   diagnoses: [],
   earScan: {
     imageDataUrl: null,
+    sourceType: null,
+    capturedAt: null,
     facingMode: "environment",
     detectedZones: []
   },
@@ -86,6 +90,22 @@ function normalizeDiagnoses(value) {
   return diagnoses;
 }
 
+function normalizeEarScan(value) {
+  const earScan = isRecord(value) ? value : {};
+  return {
+    imageDataUrl: typeof earScan.imageDataUrl === "string" ? earScan.imageDataUrl : null,
+    sourceType: VALID_CAPTURE_SOURCES.has(earScan.sourceType) ? earScan.sourceType : null,
+    capturedAt: typeof earScan.capturedAt === "string" &&
+      !Number.isNaN(Date.parse(earScan.capturedAt))
+      ? earScan.capturedAt
+      : null,
+    facingMode: VALID_FACING_MODES.has(earScan.facingMode)
+      ? earScan.facingMode
+      : initialState.earScan.facingMode,
+    detectedZones: Array.isArray(earScan.detectedZones) ? earScan.detectedZones : []
+  };
+}
+
 function normalizeState(value) {
   if (!isRecord(value)) {
     return structuredClone(initialState);
@@ -95,7 +115,6 @@ function normalizeState(value) {
     ? value.activeScreen
     : initialState.activeScreen;
   const symptoms = isRecord(value.symptoms) ? value.symptoms : {};
-  const earScan = isRecord(value.earScan) ? value.earScan : {};
   const mapSettings = isRecord(value.mapSettings) ? value.mapSettings : {};
 
   return {
@@ -111,10 +130,7 @@ function normalizeState(value) {
         : initialState.symptoms.frequency
     },
     diagnoses: normalizeDiagnoses(value.diagnoses),
-    earScan: {
-      ...initialState.earScan,
-      ...earScan
-    },
+    earScan: normalizeEarScan(value.earScan),
     mapSettings: {
       ...initialState.mapSettings,
       ...mapSettings
@@ -142,20 +158,23 @@ const listeners = new Set();
 function persistState() {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    return true;
   } catch (error) {
     if (!warnedAboutPersistence) {
       console.warn("QiFlow state is available in memory but could not be saved to localStorage.", error);
       warnedAboutPersistence = true;
     }
+    return false;
   }
 }
 
 function commit(nextState) {
   state = normalizeState(nextState);
-  persistState();
+  const persisted = persistState();
   for (const listener of listeners) {
     listener(getState());
   }
+  return persisted;
 }
 
 export function getState() {
@@ -226,6 +245,59 @@ export function setDiagnoses(diagnoses) {
   commit({
     ...state,
     diagnoses: normalizedDiagnoses
+  });
+}
+
+export function saveEarScan(capture) {
+  if (!isRecord(capture)) {
+    throw new TypeError("Ear scan capture data must be an object.");
+  }
+  if (typeof capture.imageDataUrl !== "string" ||
+      !capture.imageDataUrl.startsWith("data:image/jpeg;base64,")) {
+    throw new TypeError("Ear scan image must be a JPEG data URL.");
+  }
+  if (!VALID_CAPTURE_SOURCES.has(capture.sourceType)) {
+    throw new RangeError("Ear scan source must be camera or gallery.");
+  }
+  if (!VALID_FACING_MODES.has(capture.facingMode)) {
+    throw new RangeError("Ear scan facing mode must be environment or user.");
+  }
+  if (typeof capture.capturedAt !== "string" ||
+      Number.isNaN(Date.parse(capture.capturedAt))) {
+    throw new TypeError("Ear scan capture time must be a valid date string.");
+  }
+
+  const persisted = commit({
+    ...state,
+    earScan: {
+      ...state.earScan,
+      imageDataUrl: capture.imageDataUrl,
+      sourceType: capture.sourceType,
+      capturedAt: new Date(capture.capturedAt).toISOString(),
+      facingMode: capture.facingMode,
+      detectedZones: []
+    }
+  });
+  return { persisted };
+}
+
+export function setEarScanFacingMode(facingMode) {
+  if (!VALID_FACING_MODES.has(facingMode)) {
+    throw new RangeError("Ear scan facing mode must be environment or user.");
+  }
+  return commit({
+    ...state,
+    earScan: {
+      ...state.earScan,
+      facingMode
+    }
+  });
+}
+
+export function clearEarScan() {
+  return commit({
+    ...state,
+    earScan: structuredClone(initialState.earScan)
   });
 }
 
