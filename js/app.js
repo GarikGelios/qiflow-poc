@@ -1,4 +1,5 @@
 import { getState, setActiveScreen } from "./store.js";
+import { renderDiagnoses } from "./views/view-diagnoses.js";
 import { renderIntake } from "./views/view-intake.js";
 
 const SCREEN_TITLES = {
@@ -60,6 +61,13 @@ function renderScreen(screen) {
   if (screen === "intake") {
     renderIntake(appRoot, {
       onContinue: () => navigateTo("diagnoses")
+    });
+    return;
+  }
+  if (screen === "diagnoses") {
+    renderDiagnoses(appRoot, {
+      onBack: () => navigateTo("intake"),
+      onContinue: () => navigateTo("hub")
     });
     return;
   }

@@ -25,6 +25,44 @@ export const symptomDictionary = [
   }
 ];
 
+export const diagnosisDictionary = [
+  {
+    id: "insomnia",
+    label: "Insomnia",
+    aliases: ["insomnia"],
+    organs: ["Heart", "Kidney"]
+  },
+  {
+    id: "mild-hypertension",
+    label: "Mild Hypertension",
+    aliases: ["mild hypertension"],
+    organs: ["Liver", "Kidney"]
+  },
+  {
+    id: "chronic-fatigue",
+    label: "Chronic Fatigue",
+    aliases: ["chronic fatigue"],
+    organs: ["Spleen", "Kidney"]
+  },
+  {
+    id: "gastritis",
+    label: "Gastritis",
+    aliases: ["gastritis"],
+    organs: ["Stomach", "Spleen"]
+  },
+  {
+    id: "chronic-migraine",
+    label: "Chronic Migraine",
+    aliases: ["chronic migraine"],
+    organs: ["Liver", "Gallbladder"]
+  }
+];
+
+export const diagnosisQuickAddSuggestions = [
+  "Chronic Fatigue",
+  "Gastritis"
+];
+
 export function extractTerms(text) {
   if (typeof text !== "string" || text.trim() === "") {
     return [];

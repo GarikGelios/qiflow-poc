@@ -1,3 +1,8 @@
+import {
+  createDiagnosisRecord,
+  normalizeDiagnosisName
+} from "./services/tcm-engine.js";
+
 const STORAGE_KEY = "qiflow.app-state.v1";
 const VALID_SCREENS = new Set([
   "intake",
@@ -49,6 +54,38 @@ function isRecord(value) {
   return value !== null && typeof value === "object" && !Array.isArray(value);
 }
 
+function createDiagnosisId() {
+  if (globalThis.crypto && typeof globalThis.crypto.randomUUID === "function") {
+    return globalThis.crypto.randomUUID();
+  }
+  return `diagnosis-${Date.now()}-${Math.random().toString(36).slice(2)}`;
+}
+
+function normalizeDiagnoses(value) {
+  if (!Array.isArray(value)) {
+    return [];
+  }
+
+  const diagnoses = [];
+  const seen = new Set();
+  for (const item of value) {
+    if (!isRecord(item) || typeof item.name !== "string" || !item.name.trim()) {
+      continue;
+    }
+    const record = createDiagnosisRecord(
+      item.name,
+      typeof item.id === "string" && item.id ? item.id : createDiagnosisId()
+    );
+    const key = record.dictionaryId || normalizeDiagnosisName(record.name);
+    if (seen.has(key)) {
+      continue;
+    }
+    seen.add(key);
+    diagnoses.push(record);
+  }
+  return diagnoses;
+}
+
 function normalizeState(value) {
   if (!isRecord(value)) {
     return structuredClone(initialState);
@@ -73,7 +110,7 @@ function normalizeState(value) {
         ? symptoms.frequency
         : initialState.symptoms.frequency
     },
-    diagnoses: Array.isArray(value.diagnoses) ? value.diagnoses : [],
+    diagnoses: normalizeDiagnoses(value.diagnoses),
     earScan: {
       ...initialState.earScan,
       ...earScan
@@ -143,6 +180,52 @@ export function updateSymptoms(patch) {
       ...state.symptoms,
       ...patch
     }
+  });
+}
+
+export function addDiagnosis(name) {
+  const record = createDiagnosisRecord(name, createDiagnosisId());
+  const key = record.dictionaryId || normalizeDiagnosisName(record.name);
+  const existing = state.diagnoses.find((diagnosis) =>
+    (diagnosis.dictionaryId || normalizeDiagnosisName(diagnosis.name)) === key
+  );
+  if (existing) {
+    return { added: false, diagnosis: structuredClone(existing) };
+  }
+
+  commit({
+    ...state,
+    diagnoses: [...state.diagnoses, record]
+  });
+  return { added: true, diagnosis: structuredClone(record) };
+}
+
+export function removeDiagnosis(id) {
+  if (typeof id !== "string" || !id) {
+    throw new TypeError("A diagnosis ID is required.");
+  }
+  const diagnoses = state.diagnoses.filter((diagnosis) => diagnosis.id !== id);
+  if (diagnoses.length === state.diagnoses.length) {
+    return false;
+  }
+  commit({
+    ...state,
+    diagnoses
+  });
+  return true;
+}
+
+export function setDiagnoses(diagnoses) {
+  if (!Array.isArray(diagnoses)) {
+    throw new TypeError("Diagnoses must be provided as an array.");
+  }
+  const normalizedDiagnoses = normalizeDiagnoses(diagnoses);
+  if (normalizedDiagnoses.length !== diagnoses.length) {
+    throw new TypeError("Every diagnosis must have a non-empty name and be unique.");
+  }
+  commit({
+    ...state,
+    diagnoses: normalizedDiagnoses
   });
 }
 

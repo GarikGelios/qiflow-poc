@@ -145,6 +145,246 @@
   color: var(--color-forest);
 }
 
+.diagnoses-header {
+  display: grid;
+  grid-template-columns: 3rem 1fr 2rem;
+  gap: var(--space-3);
+}
+
+.diagnoses-header .app-brand {
+  justify-self: start;
+}
+
+.back-button {
+  display: inline-grid;
+  width: 3rem;
+  min-height: 3rem;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+  background: transparent;
+  cursor: pointer;
+  font-size: 1.75rem;
+  line-height: 1;
+  touch-action: manipulation;
+}
+
+.diagnoses-screen {
+  gap: var(--space-4);
+  padding-top: var(--space-3);
+}
+
+.diagnoses-stepper .stepper__dot--complete {
+  display: inline-grid;
+  width: 1.1rem;
+  height: 1.1rem;
+  place-items: center;
+  border: 0;
+  background: var(--color-forest);
+  color: white;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.diagnoses-stepper .stepper__segment--complete {
+  background: var(--color-forest);
+}
+
+.diagnoses-heading {
+  gap: var(--space-1);
+}
+
+.diagnoses-heading h1 {
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: clamp(1.7rem, 7vw, 2rem);
+  font-weight: 700;
+}
+
+.diagnoses-heading h2 {
+  margin-top: var(--space-3);
+}
+
+.diagnosis-entry {
+  overflow: hidden;
+  padding: var(--space-2);
+}
+
+.diagnosis-entry__form {
+  display: flex;
+  min-height: 3.75rem;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2);
+  border: 2px solid #243B3B;
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+}
+
+.diagnosis-entry__input {
+  width: 100%;
+  min-width: 0;
+  min-height: 2.75rem;
+  flex: 1;
+  padding: 0 var(--space-2);
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font-size: 1.05rem;
+}
+
+.diagnosis-entry__input:focus-visible {
+  outline: 0;
+}
+
+.diagnosis-entry__form:focus-within {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+.diagnosis-add-button {
+  display: inline-flex;
+  min-width: 5.5rem;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  padding: var(--space-2) var(--space-3);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--color-sage-light);
+  cursor: pointer;
+  font-size: 1rem;
+  touch-action: manipulation;
+}
+
+.diagnosis-add-button span {
+  font-size: 1.4rem;
+  line-height: 1;
+}
+
+.diagnosis-suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-2) 0;
+}
+
+.quick-add-button {
+  min-height: 2.75rem;
+  padding: var(--space-2) var(--space-2);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  cursor: pointer;
+  font-size: 0.95rem;
+  text-align: left;
+  touch-action: manipulation;
+}
+
+.quick-add-button::after {
+  display: inline-grid;
+  width: 1.5rem;
+  height: 1.5rem;
+  place-items: center;
+  margin-left: var(--space-1);
+  border-radius: 50%;
+  background: rgb(143 168 155 / 22%);
+  content: "+";
+}
+
+.quick-add-button:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+.diagnoses-list-section {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.diagnoses-list-heading {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.diagnoses-list {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.diagnosis-card {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-1);
+  min-width: 0;
+  padding: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: rgb(143 168 155 / 8%);
+}
+
+.diagnosis-pill {
+  min-height: 2.75rem;
+  padding-block: var(--space-1);
+  border-color: transparent;
+  background: #E8A080;
+  font-size: 1.05rem;
+}
+
+.diagnosis-pill__remove {
+  display: inline-grid;
+  width: 2.75rem;
+  min-height: 2.75rem;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  font-size: 1.5rem;
+  line-height: 1;
+  touch-action: manipulation;
+}
+
+.diagnosis-card__mapping {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.95rem;
+}
+
+.diagnoses-empty {
+  margin: 0;
+  padding: var(--space-3);
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-control);
+  color: var(--color-muted);
+}
+
+.diagnoses-actions {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.diagnoses-continue {
+  border-radius: var(--radius-pill);
+}
+
+.diagnoses-skip {
+  justify-self: center;
+  min-height: 2.75rem;
+  padding: var(--space-2);
+  color: var(--color-forest);
+  font-size: 1.1rem;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
 @media (min-width: 25rem) {
   .intake-screen {
     gap: var(--space-6);
@@ -152,5 +392,9 @@
 
   .frequency-option {
     min-width: 8rem;
+  }
+
+  .diagnoses-screen {
+    gap: var(--space-5);
   }
 }
