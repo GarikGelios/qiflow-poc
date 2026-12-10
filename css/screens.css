@@ -151,6 +151,10 @@
   gap: var(--space-3);
 }
 
+.hub-header {
+  grid-template-columns: 3rem 1fr 2rem;
+}
+
 .diagnoses-header .app-brand {
   justify-self: start;
 }
@@ -385,6 +389,222 @@
   text-underline-offset: 0.15em;
 }
 
+.hub-screen {
+  gap: var(--space-4);
+  padding-top: var(--space-3);
+}
+
+.hub-stepper .stepper__dot--complete {
+  display: inline-grid;
+  width: 1.1rem;
+  height: 1.1rem;
+  place-items: center;
+  border: 0;
+  background: var(--color-forest);
+  color: white;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.hub-stepper .stepper__segment--complete {
+  background: var(--color-forest);
+}
+
+.hub-heading {
+  gap: var(--space-1);
+}
+
+.hub-heading h1 {
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: clamp(1.7rem, 7vw, 2rem);
+  font-weight: 700;
+}
+
+.hub-heading h2 {
+  margin-top: var(--space-3);
+}
+
+.hub-summary {
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-3);
+  background: rgb(143 168 155 / 8%);
+  box-shadow: none;
+}
+
+.hub-summary__label {
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.hub-summary__pill {
+  justify-self: start;
+  max-width: 100%;
+  margin: 0;
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-pill);
+  background: #E5E4DF;
+  color: var(--color-ink);
+  font-size: 0.95rem;
+  overflow-wrap: anywhere;
+}
+
+.hub-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.hub-card {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  min-height: 13.5rem;
+  flex-direction: column;
+  overflow: hidden;
+  padding: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+}
+
+.hub-card--ear {
+  border: 2px solid #35A68F;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.hub-card__top {
+  display: flex;
+  min-height: 6.25rem;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-1);
+}
+
+.hub-card__heading {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+}
+
+.hub-card__heading h3 {
+  margin: 0;
+  font-size: 1.25rem;
+  line-height: 1.2;
+}
+
+.hub-card__subtitle {
+  max-width: 7rem;
+  margin: var(--space-1) 0 0;
+  color: var(--color-forest);
+  font-size: 0.85rem;
+  line-height: 1.25;
+}
+
+.hub-ear-illustration {
+  width: clamp(3.5rem, 18vw, 5rem);
+  height: 6.5rem;
+  flex: 0 0 auto;
+  filter: drop-shadow(0 0.25rem 0.4rem rgb(157 87 56 / 18%));
+}
+
+.hub-card__ready {
+  align-self: center;
+  margin-top: auto;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-pill);
+  background: #171A18;
+  color: white;
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.hub-card__start {
+  width: 100%;
+  min-height: 2.75rem;
+  margin-top: var(--space-2);
+  padding-inline: var(--space-2);
+  border-radius: var(--radius-pill);
+  font-size: 0.9rem;
+}
+
+.hub-card--locked {
+  align-items: stretch;
+  background: #E5E4DF;
+  color: #333834;
+}
+
+.hub-card__locked-label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin: var(--space-1) 0 0;
+  color: #555B56;
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+.hub-card__locked-label svg {
+  width: 0.9rem;
+  height: 1rem;
+  flex: 0 0 auto;
+}
+
+.hub-card__silhouette {
+  position: absolute;
+  inset: 4.5rem 0.25rem 0.5rem;
+  display: grid;
+  place-items: center;
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.hub-card__silhouette svg {
+  width: min(100%, 7.5rem);
+  height: 100%;
+}
+
+.hub-card__future {
+  position: relative;
+  z-index: 1;
+  margin: auto 0 var(--space-4);
+  color: var(--color-ink);
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-align: center;
+  text-shadow: 0 1px 3px #E5E4DF;
+}
+
+.hub-actions {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.hub-map-button {
+  border-radius: var(--radius-pill);
+}
+
+.hub-review {
+  justify-self: center;
+  min-height: 2.75rem;
+  padding: var(--space-2);
+  border: 0;
+  background: transparent;
+  color: var(--color-forest);
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  touch-action: manipulation;
+}
+
 @media (min-width: 25rem) {
   .intake-screen {
     gap: var(--space-6);
@@ -396,5 +616,13 @@
 
   .diagnoses-screen {
     gap: var(--space-5);
+  }
+
+  .hub-screen {
+    gap: var(--space-5);
+  }
+
+  .hub-grid {
+    gap: var(--space-3);
   }
 }

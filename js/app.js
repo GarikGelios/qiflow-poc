@@ -1,5 +1,6 @@
 import { getState, setActiveScreen } from "./store.js";
 import { renderDiagnoses } from "./views/view-diagnoses.js";
+import { renderHub } from "./views/view-hub.js";
 import { renderIntake } from "./views/view-intake.js";
 
 const SCREEN_TITLES = {
@@ -68,6 +69,14 @@ function renderScreen(screen) {
     renderDiagnoses(appRoot, {
       onBack: () => navigateTo("intake"),
       onContinue: () => navigateTo("hub")
+    });
+    return;
+  }
+  if (screen === "hub") {
+    renderHub(appRoot, {
+      onBack: () => navigateTo("diagnoses"),
+      onStartEarScan: () => navigateTo("camera"),
+      onViewMap: () => navigateTo("map")
     });
     return;
   }

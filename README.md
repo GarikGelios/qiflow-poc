@@ -29,7 +29,9 @@ In Chrome or Edge:
 5. Remove a term with its `×` button, choose a frequency, and continue to Known Diagnoses.
 6. On Step 2, type a diagnosis such as **Chronic Migraine** and press `Enter` or select **Add**. The card shows the curated organ mapping. Try **Chronic Fatigue** or **Gastritis** using the quick-add buttons, remove an entry with `×`, and try adding the same diagnosis twice to see duplicate prevention.
 7. An unrecognized name is retained as **Unmapped (Custom)** and does not receive guessed organs. **Continue to Scan Options** and **Skip this step** both open the planned Scan Options placeholder; Skip preserves any diagnoses already added.
-8. Use the back button to return to intake, then continue again to check that Step 1 text and Step 2 diagnoses persist. Reload the page to check browser storage persistence.
+8. On Step 3, check **Mapped from your inputs**. It combines mapped symptoms and diagnoses; when nothing maps yet, it shows **0 Organs (No mapped inputs yet)**.
+9. Select **Start camera** on Ear to open the planned Ear Scan placeholder. Teeth, Palm, and Foot are informational locked cards for future versions. **View Meridian Map** opens the planned map placeholder, and **Review previous steps** returns to Known Diagnoses.
+10. Use the hub back button, or Review previous steps, then return to the hub to verify your symptom and diagnosis inputs persist. Reload the page to check browser storage persistence.
 
 The controls are designed for touch. The screens may scroll vertically on shorter devices; actions remain near the bottom while scrolling.
 
@@ -52,7 +54,7 @@ Symptoms and selections are saved in this browser's `localStorage` so the protot
 - Static GitHub Pages site; no backend and no third-party runtime dependencies.
 - Vanilla HTML, CSS, and ES modules.
 - Relative `./` paths support both a custom root domain and a GitHub Pages project subpath.
-- Phases 1 and 2 are implemented: symptom intake, diagnosis entry, and organ aggregation. Routes for Scan Options, Ear Scan, Ear Analysis, and Meridian Map remain placeholders.
+- Phases 1–3 are implemented: symptom intake, diagnosis entry and organ aggregation, and the body-part scan hub. Ear Scan, Ear Analysis, and Meridian Map remain placeholders.
 
 ## Project layout
 
@@ -75,6 +77,7 @@ js/
   views/
     view-intake.js
     view-diagnoses.js
+    view-hub.js
 assets/
   icons/
     icon-192.png
@@ -91,7 +94,7 @@ The PNG and SVG app icons, logo mark, ear guide, and body map are placeholders. 
 
 ## Screen and state flow
 
-There are six screen routes but four user-facing progress milestones, as shown on the intake:
+There are six screen routes but four user-facing progress milestones:
 
 | Progress step | Screen route(s) |
 | --- | --- |
@@ -100,7 +103,7 @@ There are six screen routes but four user-facing progress milestones, as shown o
 | 3 — Scan | `#/hub`, `#/camera` |
 | 4 — Results | `#/analysis`, `#/map` |
 
-`js/app.js` bootstraps the app, routes with the URL hash, registers the service worker, and shows placeholders for routes not implemented yet. Screen rendering lives in `js/views/`. The intake view sends changes to `js/store.js`; `js/data/tcm-dictionary.js` provides illustrative symptom and diagnosis records. `js/services/tcm-engine.js` resolves normalized diagnosis labels and curated aliases and aggregates organ contributions independently of the DOM.
+`js/app.js` bootstraps the app, routes with the URL hash, registers the service worker, and shows placeholders for routes not implemented yet. Screen rendering lives in `js/views/`. The intake and diagnoses views send changes to `js/store.js`; `js/views/view-hub.js` reads the existing state and presents the aggregate summary and scan choices. `js/data/tcm-dictionary.js` provides illustrative symptom and diagnosis records. `js/services/tcm-engine.js` resolves normalized diagnosis labels and curated aliases and aggregates organ contributions independently of the DOM.
 
 The central state uses the `qiflow.app-state.v1` localStorage key and includes:
 
@@ -118,20 +121,22 @@ The diagnosis dictionary contains curated records for Insomnia, Mild Hypertensio
 
 `aggregateOrganSummary(state)` in `tcm-engine.js` processes extracted symptom terms and mapped diagnoses. It counts each distinct term or diagnosis at most once per organ, and returns `totalOrganCount` plus sorted organ records containing `name`, total `count`, per-source counts (`symptom` and `diagnosis`), and symptom `frequencies`. Frequency is metadata rather than a weighting factor; diagnosis entries do not have a symptom frequency. Unmapped custom diagnoses do not add organ contributions.
 
+The hub reads this summary without changing its shape or adding persisted hub-specific state. `view-hub.js` formats the count and returned organ names as `N Organs (Name, ...)`, uses `1 Organ` for a single item, and shows `0 Organs (No mapped inputs yet)` when the list is empty. The engine’s descending contribution order is retained for display. The Ear action routes to `#/camera`; the meridian-map action routes to `#/map`; both routes remain placeholders until their planned phases.
+
 ## PWA and GitHub Pages deployment
 
 1. Publish the project root through GitHub Pages (for a project site, the URL is typically `https://<username>.github.io/qiflow-poc/`).
 2. Keep manifest, script, stylesheet, icon, and service-worker URLs relative to the project root. Do not hard-code `/qiflow-poc/`; that breaks custom-domain/root hosting.
 3. Serve over HTTPS. The manifest requests standalone display and portrait orientation. `viewport-fit=cover`, safe-area CSS variables, a `100vh` fallback followed by `100dvh`, and in-flow/sticky actions support mobile browser chrome and device insets.
 4. `sw.js` precaches the current same-origin app shell. Navigation is network-first with the cached `index.html` as an offline fallback; other same-origin GET assets are cache-first and added to the cache when fetched.
-5. The current service-worker cache is `qiflow-shell-v4`. When changing the precached shell, increment `CACHE_VERSION` in `sw.js` and include new modules/assets in `APP_SHELL`. Activation removes older caches with the `qiflow-shell-` prefix. Do not add user state or captured media to the service-worker cache.
+5. The current service-worker cache is `qiflow-shell-v5`. The precache includes `js/views/view-hub.js`; no new external or standalone visual asset was added for the hub. When changing the precached shell, increment `CACHE_VERSION` in `sw.js` and include new modules/assets in `APP_SHELL`. Activation removes older caches with the `qiflow-shell-` prefix. Do not add user state or captured media to the service-worker cache.
 
 Camera capture in a future phase must request permission only in response to a user action, handle denial and upload fallback explicitly, and stop all media tracks when leaving the camera route.
 
 ## Extension points for Phases 2–6
 
 - **Phase 2 — Diagnoses:** implemented in `js/views/view-diagnoses.js` and `js/services/tcm-engine.js`; curated matching, custom unmapped diagnoses, organ aggregation, duplicate prevention, and back-navigation persistence are available.
-- **Phase 3 — Scan hub:** add `js/views/view-hub.js`; display the aggregate input summary and distinguish the available ear scan from future modalities.
+- **Phase 3 — Scan hub:** implemented in `js/views/view-hub.js`; displays the aggregate input summary and separates the available ear scan from static, locked future modalities.
 - **Phase 4 — Ear camera:** add `js/services/camera-service.js` and `js/views/view-camera.js`; support live capture plus a gallery fallback, with explicit stream cleanup.
 - **Phase 5 — Ear analysis:** add `js/views/view-analysis.js`; render user-verifiable annotations over the captured image.
 - **Phase 6 — Meridian map:** add `js/views/view-map.js`; connect verified input to the interactive SVG map and finalize the offline asset list.
