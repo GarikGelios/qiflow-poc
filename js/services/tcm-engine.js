@@ -1,4 +1,5 @@
 import { diagnosisDictionary } from "../data/tcm-dictionary.js";
+import { earZones } from "../data/ear-zones.js";
 
 const diagnosisLookup = new Map();
 
@@ -59,7 +60,7 @@ export function aggregateOrganSummary(state) {
       total = {
         name,
         count: 0,
-        sources: { symptom: 0, diagnosis: 0 },
+        sources: { symptom: 0, diagnosis: 0, earScan: 0 },
         frequencies: {}
       };
       organTotals.set(name, total);
@@ -110,6 +111,18 @@ export function aggregateOrganSummary(state) {
     }
     for (const organ of new Set(diagnosis.mappedOrgans)) {
       addContribution(organ, "diagnosis", null);
+    }
+  }
+
+  const verifiedZoneIds = state.earScan && Array.isArray(state.earScan.verifiedZoneIds)
+    ? new Set(state.earScan.verifiedZoneIds)
+    : new Set();
+  for (const zone of earZones) {
+    if (!verifiedZoneIds.has(zone.id)) {
+      continue;
+    }
+    for (const organ of new Set(zone.organs)) {
+      addContribution(organ, "earScan", null);
     }
   }
 

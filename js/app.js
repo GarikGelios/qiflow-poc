@@ -3,6 +3,7 @@ import { renderCamera } from "./views/view-camera.js";
 import { renderDiagnoses } from "./views/view-diagnoses.js";
 import { renderHub } from "./views/view-hub.js";
 import { renderIntake } from "./views/view-intake.js";
+import { renderAnalysis } from "./views/view-analysis.js";
 
 const SCREEN_TITLES = {
   diagnoses: "Known Diagnoses",
@@ -90,6 +91,15 @@ function renderScreen(screen) {
     activeViewCleanup = renderCamera(appRoot, {
       onCancel: () => navigateTo("hub"),
       onCaptured: () => navigateTo("analysis")
+    });
+    return;
+  }
+  if (screen === "analysis") {
+    renderAnalysis(appRoot, {
+      onBack: () => navigateTo("camera"),
+      onRetake: () => navigateTo("camera"),
+      onConfirm: () => navigateTo("map"),
+      onOpenCamera: () => navigateTo("camera")
     });
     return;
   }

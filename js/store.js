@@ -2,6 +2,7 @@ import {
   createDiagnosisRecord,
   normalizeDiagnosisName
 } from "./services/tcm-engine.js";
+import { EAR_ZONE_IDS } from "./data/ear-zones.js";
 
 const STORAGE_KEY = "qiflow.app-state.v1";
 const VALID_SCREENS = new Set([
@@ -24,7 +25,7 @@ const STEP_BY_SCREEN = {
   diagnoses: 2,
   hub: 3,
   camera: 3,
-  analysis: 4,
+  analysis: 3,
   map: 4
 };
 const VALID_FACING_MODES = new Set(["environment", "user"]);
@@ -44,7 +45,7 @@ export const initialState = {
     sourceType: null,
     capturedAt: null,
     facingMode: "environment",
-    detectedZones: []
+    verifiedZoneIds: []
   },
   mapSettings: {
     zoomLevel: 1,
@@ -56,6 +57,11 @@ export const initialState = {
 
 function isRecord(value) {
   return value !== null && typeof value === "object" && !Array.isArray(value);
+}
+
+export function isValidEarScanImageDataUrl(value) {
+  return typeof value === "string" &&
+    /^data:image\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/.test(value);
 }
 
 function createDiagnosisId() {
@@ -92,8 +98,16 @@ function normalizeDiagnoses(value) {
 
 function normalizeEarScan(value) {
   const earScan = isRecord(value) ? value : {};
+  const imageDataUrl = isValidEarScanImageDataUrl(earScan.imageDataUrl)
+    ? earScan.imageDataUrl
+    : null;
+  const verifiedZoneIds = imageDataUrl && Array.isArray(earScan.verifiedZoneIds)
+    ? [...new Set(earScan.verifiedZoneIds.filter((id) =>
+      typeof id === "string" && EAR_ZONE_IDS.includes(id)
+    ))]
+    : [];
   return {
-    imageDataUrl: typeof earScan.imageDataUrl === "string" ? earScan.imageDataUrl : null,
+    imageDataUrl,
     sourceType: VALID_CAPTURE_SOURCES.has(earScan.sourceType) ? earScan.sourceType : null,
     capturedAt: typeof earScan.capturedAt === "string" &&
       !Number.isNaN(Date.parse(earScan.capturedAt))
@@ -102,7 +116,7 @@ function normalizeEarScan(value) {
     facingMode: VALID_FACING_MODES.has(earScan.facingMode)
       ? earScan.facingMode
       : initialState.earScan.facingMode,
-    detectedZones: Array.isArray(earScan.detectedZones) ? earScan.detectedZones : []
+    verifiedZoneIds
   };
 }
 
@@ -252,8 +266,7 @@ export function saveEarScan(capture) {
   if (!isRecord(capture)) {
     throw new TypeError("Ear scan capture data must be an object.");
   }
-  if (typeof capture.imageDataUrl !== "string" ||
-      !capture.imageDataUrl.startsWith("data:image/jpeg;base64,")) {
+  if (!isValidEarScanImageDataUrl(capture.imageDataUrl)) {
     throw new TypeError("Ear scan image must be a JPEG data URL.");
   }
   if (!VALID_CAPTURE_SOURCES.has(capture.sourceType)) {
@@ -275,10 +288,36 @@ export function saveEarScan(capture) {
       sourceType: capture.sourceType,
       capturedAt: new Date(capture.capturedAt).toISOString(),
       facingMode: capture.facingMode,
-      detectedZones: []
+      verifiedZoneIds: [...EAR_ZONE_IDS]
     }
   });
   return { persisted };
+}
+
+export function setEarZoneVerified(zoneId, isVerified) {
+  if (!EAR_ZONE_IDS.includes(zoneId)) {
+    throw new RangeError(`Unknown ear zone: ${zoneId}`);
+  }
+  if (typeof isVerified !== "boolean") {
+    throw new TypeError("Ear zone verification state must be a boolean.");
+  }
+  if (!state.earScan.imageDataUrl) {
+    throw new Error("Ear zones cannot be verified without a saved photo.");
+  }
+
+  const verifiedZoneIds = new Set(state.earScan.verifiedZoneIds);
+  if (isVerified) {
+    verifiedZoneIds.add(zoneId);
+  } else {
+    verifiedZoneIds.delete(zoneId);
+  }
+  return commit({
+    ...state,
+    earScan: {
+      ...state.earScan,
+      verifiedZoneIds: EAR_ZONE_IDS.filter((id) => verifiedZoneIds.has(id))
+    }
+  });
 }
 
 export function setEarScanFacingMode(facingMode) {

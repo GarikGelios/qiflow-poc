@@ -1,5 +1,5 @@
 const CACHE_PREFIX = "qiflow-shell-";
-const CACHE_VERSION = "v6";
+const CACHE_VERSION = "v7";
 const CACHE_NAME = `${CACHE_PREFIX}${CACHE_VERSION}`;
 
 const APP_SHELL = [
@@ -12,6 +12,7 @@ const APP_SHELL = [
   "./css/screens.css",
   "./js/app.js",
   "./js/store.js",
+  "./js/data/ear-zones.js",
   "./js/data/tcm-dictionary.js",
   "./js/services/tcm-engine.js",
   "./js/services/camera-service.js",
@@ -19,6 +20,7 @@ const APP_SHELL = [
   "./js/views/view-diagnoses.js",
   "./js/views/view-hub.js",
   "./js/views/view-camera.js",
+  "./js/views/view-analysis.js",
   "./assets/icons/icon-192.png",
   "./assets/icons/icon-512.png",
   "./assets/icons/icon-192.svg",
