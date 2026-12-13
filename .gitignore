@@ -28,3 +28,5 @@ build/
 playwright-report/
 test-results/
 .cache/
+assets/ear-meridians-map.jpg
+assets/ear-meridians-zones-map.jpg

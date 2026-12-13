@@ -29,6 +29,41 @@ export function renderCamera(root, { onCancel, onCaptured }) {
   let requestId = 0;
   let transitionTimer = 0;
   let streamIsActive = false;
+  let orientationLocked = false;
+  let orientationWarning = "";
+
+  async function requestPortraitOrientationLock() {
+    const orientation = window.screen && window.screen.orientation;
+    if (orientationLocked || !orientation || typeof orientation.lock !== "function") {
+      return;
+    }
+
+    try {
+      await orientation.lock("portrait");
+      orientationLocked = true;
+      if (!isActive) {
+        releasePortraitOrientationLock();
+      }
+    } catch (error) {
+      orientationWarning = "Portrait lock is unavailable; keep the device upright. Camera framing remains unrotated.";
+      console.info("QiFlow could not lock the camera screen to portrait.", error);
+    }
+  }
+
+  function releasePortraitOrientationLock() {
+    if (!orientationLocked) {
+      return;
+    }
+    orientationLocked = false;
+    const orientation = window.screen && window.screen.orientation;
+    if (orientation && typeof orientation.unlock === "function") {
+      try {
+        orientation.unlock();
+      } catch (error) {
+        console.info("QiFlow could not release the camera screen orientation lock.", error);
+      }
+    }
+  }
 
   root.classList.add("app-shell--camera");
   root.innerHTML = `
@@ -53,6 +88,9 @@ export function renderCamera(root, { onCancel, onCaptured }) {
 
       <p class="camera-step-pill">Step 3 of 4 <span aria-hidden="true">•</span> Ear Scan</p>
       <p class="visually-hidden" id="camera-status" role="status" aria-live="polite" aria-atomic="true"></p>
+      <button class="camera-sample" id="use-sample-photo" type="button">
+        Use sample photo
+      </button>
 
       <div class="camera-fallback" id="camera-fallback" role="alert">
         <h1 class="camera-fallback__title" id="camera-fallback-title">Starting camera…</h1>
@@ -73,7 +111,9 @@ export function renderCamera(root, { onCancel, onCaptured }) {
         </div>
       </div>
 
-      <p class="camera-instruction">Keep ear fully visible <span aria-hidden="true">•</span> Ensure adequate lighting</p>
+      <div class="camera-bottom-hints">
+        <p class="camera-instruction">Keep ear fully visible <span aria-hidden="true">•</span> Ensure adequate lighting</p>
+      </div>
 
       <input class="camera-file-input visually-hidden" id="gallery-input" type="file" accept="image/*">
       <nav class="camera-dock" aria-label="Camera controls">
@@ -111,6 +151,8 @@ export function renderCamera(root, { onCancel, onCaptured }) {
   const galleryInput = root.querySelector("#gallery-input");
   const captureButton = root.querySelector("#capture-photo");
   const swapButton = root.querySelector("#swap-camera");
+  const sampleButton = root.querySelector("#use-sample-photo");
+  const galleryButton = root.querySelector("#open-gallery");
 
   function showFallback(title, message, canRetry) {
     if (!isActive) {
@@ -136,7 +178,7 @@ export function renderCamera(root, { onCancel, onCaptured }) {
     captureButton.disabled = false;
     swapButton.disabled = false;
     fallback.hidden = true;
-    status.textContent = "Camera is ready. Align your ear within the guide.";
+    status.textContent = `Camera is ready. Align your ear within the guide.${orientationWarning ? ` ${orientationWarning}` : ""}`;
   }
 
   async function startCamera() {
@@ -144,6 +186,10 @@ export function renderCamera(root, { onCancel, onCaptured }) {
     retryButton.disabled = true;
     showFallback("Starting camera…", "Allow camera access, or choose a photo with Gallery.", false);
     try {
+      await requestPortraitOrientationLock();
+      if (!isActive || thisRequestId !== requestId) {
+        return;
+      }
       await camera.startCamera(video, facingMode);
       if (!isActive || thisRequestId !== requestId) {
         camera.stopCamera();
@@ -193,7 +239,7 @@ export function renderCamera(root, { onCancel, onCaptured }) {
   }
 
   async function handleGallerySelection(file) {
-    requestId += 1;
+    const thisRequestId = ++requestId;
     camera.stopCamera();
     streamIsActive = false;
     captureButton.disabled = true;
@@ -202,11 +248,11 @@ export function renderCamera(root, { onCancel, onCaptured }) {
     showFallback("Loading photo…", "Preparing the selected photo.", false);
     try {
       const imageDataUrl = await camera.normalizeGalleryFile(file);
-      if (isActive) {
+      if (isActive && thisRequestId === requestId) {
         saveCapture(imageDataUrl, "gallery");
       }
     } catch (error) {
-      if (isActive) {
+      if (isActive && thisRequestId === requestId) {
         showFallback("Photo could not be loaded", getCameraErrorMessage(error), isCameraSupported());
       }
     } finally {
@@ -214,10 +260,48 @@ export function renderCamera(root, { onCancel, onCaptured }) {
     }
   }
 
+  async function handleSamplePhoto() {
+    const thisRequestId = ++requestId;
+    camera.stopCamera();
+    streamIsActive = false;
+    captureButton.disabled = true;
+    swapButton.disabled = true;
+    sampleButton.disabled = true;
+    galleryButton.disabled = true;
+    retryButton.disabled = true;
+    showFallback("Loading sample photo…", "Preparing the local PoC test image.", false);
+    try {
+      const response = await fetch("./assets/ear-photo-placeholder-istockphoto-353x457.jpg");
+      if (!response.ok) {
+        throw new CameraServiceError(
+          "sample-load-failed",
+          `The sample photo could not be loaded (HTTP ${response.status}).`
+        );
+      }
+      const imageBlob = await response.blob();
+      if (!imageBlob.type.startsWith("image/")) {
+        throw new CameraServiceError("invalid-sample", "The sample asset is not an image.");
+      }
+      const imageDataUrl = await camera.normalizeGalleryFile(imageBlob);
+      if (isActive && thisRequestId === requestId) {
+        saveCapture(imageDataUrl, "sample");
+      }
+    } catch (error) {
+      if (isActive && thisRequestId === requestId) {
+        showFallback("Sample photo unavailable", getCameraErrorMessage(error), isCameraSupported());
+      }
+    } finally {
+      retryButton.disabled = false;
+      sampleButton.disabled = false;
+      galleryButton.disabled = false;
+    }
+  }
+
   function handlePageHide() {
     isActive = false;
     requestId += 1;
     camera.stopCamera();
+    releasePortraitOrientationLock();
   }
 
   root.querySelector("#cancel-camera").addEventListener("click", () => {
@@ -225,8 +309,11 @@ export function renderCamera(root, { onCancel, onCaptured }) {
     onCancel();
   });
 
-  root.querySelector("#open-gallery").addEventListener("click", () => {
+  galleryButton.addEventListener("click", () => {
     galleryInput.click();
+  });
+  sampleButton.addEventListener("click", () => {
+    void handleSamplePhoto();
   });
 
   galleryInput.addEventListener("change", () => {
@@ -297,6 +384,7 @@ export function renderCamera(root, { onCancel, onCaptured }) {
     window.clearTimeout(transitionTimer);
     window.removeEventListener("pagehide", handlePageHide);
     camera.stopCamera();
+    releasePortraitOrientationLock();
     root.classList.remove("app-shell--camera");
   };
 }

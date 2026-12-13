@@ -1,5 +1,5 @@
 const CACHE_PREFIX = "qiflow-shell-";
-const CACHE_VERSION = "v7";
+const CACHE_VERSION = "v10";
 const CACHE_NAME = `${CACHE_PREFIX}${CACHE_VERSION}`;
 
 const APP_SHELL = [
@@ -13,6 +13,7 @@ const APP_SHELL = [
   "./js/app.js",
   "./js/store.js",
   "./js/data/ear-zones.js",
+  "./js/data/ear-zones-index.json",
   "./js/data/tcm-dictionary.js",
   "./js/services/tcm-engine.js",
   "./js/services/camera-service.js",
@@ -27,13 +28,21 @@ const APP_SHELL = [
   "./assets/icons/icon-512.svg",
   "./assets/icons/logo-mark.svg",
   "./assets/svg/ear-guide.svg",
-  "./assets/svg/body-meridians.svg"
+  "./assets/svg/body-meridians.svg",
+  "./assets/svg/ear-medium-light-skin-tone-svgrepo-com.svg",
+  "./assets/svg/human-teeth-svgrepo-com.svg",
+  "./assets/svg/hand-svgrepo-com.svg",
+  "./assets/svg/human-foot-svgrepo-com.svg",
+  "./assets/svg/ear-auricular-reflexology-zones-svg.svg",
+  "./assets/ear-photo-placeholder-istockphoto-353x457.jpg"
 ];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) =>
-      cache.addAll(APP_SHELL.map((path) => new URL(path, self.registration.scope)))
+      cache.addAll(APP_SHELL.map((path) =>
+        new Request(new URL(path, self.registration.scope), { cache: "reload" })
+      ))
     )
   );
   self.skipWaiting();

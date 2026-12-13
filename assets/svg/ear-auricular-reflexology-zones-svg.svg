@@ -1,0 +1,663 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 940" width="100%" height="100%" id="ear-meridians-svg">
+  <title>Auricular Reflexology Meridians Vector Map</title>
+  <desc>Independent dotted-line auricular zones mapped from the reflexology ear chart with customizable stroke, fill, highlight, and opacity attributes.</desc>
+
+  <style>
+    /* ==========================================================================
+       1. BASE EDITING STYLES (Line thickness, dash depth/pattern, colors, fills)
+       ========================================================================== */
+    :root {
+      --ear-stroke-color: #1f2933;
+      --ear-stroke-width: 2.2px;
+      --ear-dash-array: 5, 4;
+      --ear-dash-offset: 0;
+      --ear-zone-fill: #1b4d3e;
+      --ear-zone-opacity: 0;
+      --ear-highlight-stroke: #e08e55;
+      --ear-highlight-fill: #e08e55;
+      --ear-highlight-opacity: 0.32;
+    }
+
+    /* Independent zone styling with per-zone CSS custom property overrides */
+    .ear-zone {
+      fill: var(--zone-fill, var(--ear-zone-fill));
+      fill-opacity: var(--zone-opacity, var(--ear-zone-opacity));
+      stroke: var(--zone-stroke, var(--ear-stroke-color));
+      stroke-width: var(--zone-stroke-width, var(--ear-stroke-width));
+      stroke-dasharray: var(--zone-dash-array, var(--ear-dash-array));
+      stroke-dashoffset: var(--zone-dash-offset, var(--ear-dash-offset));
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      cursor: pointer;
+      transition: fill-opacity 0.2s ease, stroke 0.2s ease, stroke-width 0.2s ease;
+    }
+
+    /* Interactive hover & independent selection/highlight state */
+    .ear-zone:hover,
+    .ear-zone:focus,
+    .ear-zone[data-selected="true"],
+    .ear-zone.is-highlighted {
+      fill: var(--zone-highlight-fill, var(--ear-highlight-fill));
+      fill-opacity: var(--zone-highlight-opacity, var(--ear-highlight-opacity));
+      stroke: var(--zone-highlight-stroke, var(--ear-highlight-stroke));
+      stroke-width: calc(var(--zone-stroke-width, var(--ear-stroke-width)) + 0.8px);
+      outline: none;
+    }
+  </style>
+
+  <!-- ==========================================================================
+       2. INDEPENDENT AURICULAR ZONES
+       - Every zone is a self-contained closed path (overlapping shared edges).
+       - Attributes: data-zone-name, data-zone-id, data-selected, tabindex
+       - Inline style variables allow per-zone fill, opacity, and stroke control.
+       ========================================================================== -->
+  <g id="auricular-zones-layer">
+
+    <!-- ==================== OUTER HELIX & APEX ZONES ==================== -->
+    <path id="zone-ear-apex"
+          class="ear-zone"
+          data-zone-id="ear-apex"
+          data-zone-name="Ear Apex"
+          data-selected="false"
+          tabindex="0"
+          style="--zone-fill: #1b4d3e; --zone-opacity: 0;"
+          d="M 148,70 C 225,8 370,12 435,66 L 392,115 C 345,76 235,74 185,112 Z" />
+
+    <path id="zone-node"
+          class="ear-zone"
+          data-zone-id="node"
+          data-zone-name="Node"
+          data-selected="false"
+          tabindex="0"
+          style="--zone-fill: #1b4d3e; --zone-opacity: 0;"
+          d="M 148,70 L 185,112 C 138,148 106,192 88,244 L 38,225 C 62,162 100,110 148,70 Z" />
+
+    <path id="zone-h1"
+          class="ear-zone"
+          data-zone-id="h1"
+          data-zone-name="H1"
+          data-selected="false"
+          tabindex="0"
+          style="--zone-fill: #1b4d3e; --zone-opacity: 0;"
+          d="M 38,225 L 88,244 C 74,284 68,318 66,352 L 15,342 C 18,300 26,260 38,225 Z" />
+
+    <path id="zone-h2"
+          class="ear-zone"
+          data-zone-id="h2"
+          data-zone-name="H2"
+          data-selected="false"
+          tabindex="0"
+          style="--zone-fill: #1b4d3e; --zone-opacity: 0;"
+          d="M 15,342 L 66,352 C 63,395 65,438 71,482 L 18,488 C 11,438 11,390 15,342 Z" />
+
+    <path id="zone-h3"
+          class="ear-zone"
+          data-zone-id="h3"
+          data-zone-name="H3"
+          data-selected="false"
+          tabindex="0"
+          style="--zone-fill: #1b4d3e; --zone-opacity: 0;"
+          d="M 18,488 L 71,482 C 78,522 90,562 106,598 L 54,616 C 35,574 24,530 18,488 Z" />
+
+    <path id="zone-h4"
+          class="ear-zone"
+          data-zone-id="h4"
+          data-zone-name="H4"
+          data-selected="false"
+          tabindex="0"
+          style="--zone-fill: #1b4d3e; --zone-opacity: 0;"
+          d="M 54,616 L 106,598 C 122,634 142,664 166,688 L 116,718 C 90,686 70,652 54,616 Z" />
+
+    <!-- ==================== RIGHT HELIX CRUS & GENITALIA ZONES ==================== -->
+    <path id="zone-anus"
+          class="ear-zone"
+          data-zone-id="anus"
+          data-zone-name="Anus"
+          data-selected="false"
+          tabindex="0"
+          style="--zone-fill: #1b4d3e; --zone-opacity: 0;"
+          d="M 435,66 C 468,94 494,132 508,176 L 452,188 C 440,158 418,134 392,115 Z" />
+
+    <path id="zone-external-genitalia"
+          class="ear-zone"
+          data-zone-id="external-genitalia"
+          data-zone-name="External Genitalia"
+          data-selected="false"
+          tabindex="0"
+          style="--zone-fill: #1b4d3e; --zone-opacity: 0;"
+          d="M 508,176 C 518,208 525,244 532,276 L 452,278 C 454,246 454,216 452,188 Z" />
+
+    <path id="zone-prostate"
+          class="ear-zone"
+          data-zone-id="prostate"
+          data-zone-name="Prostate"
+          data-selected="false"
+          tabindex="0"
+          style="--zone-fill: #1b4d3e; --zone-opacity: 0;"
+          d="M 452,278 L 532,276 L 516,320 C 492,300 470,290 446,288 Z" />
+
+    <path id="zone-urethra"
+          class="ear-zone"
+          data-zone-id="urethra"
+          data-zone-name="Urethra"
+          data-selected="false"
+          tabindex="0"
+          style="--zone-fill: #1b4d3e; --zone-opacity: 0;"
+          d="M 446,288 C 470,290 492,300 516,320 L 442,374 L 424,330 Z" />
+
+    <!-- ==================== SCAPHA (UPPER & LOWER LIMB) ZONES ==================== -->
+    <path id="zone-fingers"
+          class="ear-zone"
+          data-zone-id="fingers"
+          data-zone-name="Fingers"
+          data-selected="false"
+          tabindex="0"
+          style="--zone-fill: #1b4d3e; --zone-opacity: 0;"
+          d="M 185,112 C 224,84 268,74 294,76 L 288,104 L 222,164 L 178,120 Z" />
+
+    <path id="zone-wrist"
+          class="ear-zone"
+          data-zone-id="wrist"
+          data-zone-name="Wrist"
+          data-selected="false"
+          tabindex="0"
+          style="--zone-fill: #1b4d3e; --zone-opacity: 0;"
+          d="M 178,120 L 222,164 C 194,196 170,232 152,268 L 88,244 C 108,196 138,154 178,120 Z" />
+
+    <path id="zone-elbow"
+          class="ear-zone"
+          data-zone-id="elbow"
+          data-zone-name="Elbow"
+          data-selected="false"
+          tabindex="0"
+          style="--zone-fill: #1b4d3e; --zone-opacity: 0;"
+          d="M 88,244 L 152,268 C 136,304 125,342 119,380 L 66,352 C 70,316 76,278 88,244 Z" />
+
+    <path id="zone-shoulder"
+          class="ear-zone"
+          data-zone-id="shoulder"
+          data-zone-name="Shoulder"
+          data-selected="false"
+          tabindex="0"
+          style="--zone-fill: #1b4d3e; --zone-opacity: 0;"
+          d="M 66,352 L 119,380 C 113,440 116,502 126,562 L 71,482 C 65,438 63,395 66,352 Z" />
+
+    <path id="zone-clavicle"
+          class="ear-zone"
+          data-zone-id="clavicle"
+          data-zone-name="Clavicle"
+          data-selected="false"
+          tabindex="0"
+          style="--zone-fill: #1b4d3e; --zone-opacity: 0;"
+          d="M 71,482 L 126,562 C 134,598 148,630 166,656 L 106,598 C 90,562 78,522 71,482 Z" />
+
+    <!-- ==================== TRIANGULAR FOSSA & SUPERIOR ANTIHELIX CRUS ==================== -->
+    <path id="zone-toe"
+          class="ear-zone"
+          data-zone-id="toe"
+          data-zone-name="Toe"
+          data-selected="false"
+          tabindex="0"
+          style="--zone-fill: #1b4d3e; --zone-opacity: 0;"
+          d="M 294,76 C 318,78 336,84 352,92 L 334,116 L 288,104 Z" />
+
+    <path id="zone-heel"
+          class="ear-zone"
+          data-zone-id="heel"
+          data-zone-name="Heel"
+          data-selected="false"
+          tabindex="0"
+          style="--zone-fill: #1b4d3e; --zone-opacity: 0;"
+          d="M 352,92 C 370,100 384,108 392,115 L 368,142 L 334,116 Z" />
+
+    <path id="zone-ankle"
+          class="ear-zone"
+          data-zone-id="ankle"
+          data-zone-name="Ankle"
+          data-selected="false"
+          tabindex="0"
+          style="--zone-fill: #1b4d3e; --zone-opacity: 0;"
+          d="M 288,104 L 334,116 L 368,142 L 348,162 L 268,124 Z" />
+
+    <path id="zone-knee"
+          class="ear-zone"
+          data-zone-id="knee"
+          data-zone-name="Knee"
+          data-selected="false"
+          tabindex="0"
+          style="--zone-fill: #1b4d3e; --zone-opacity: 0;"
+          d="M 268,124 L 348,162 L 316,196 L 242,148 Z" />
+
+    <path id="zone-hip"
+          class="ear-zone"
+          data-zone-id="hip"
+          data-zone-name="Hip"
+          data-selected="false"
+          tabindex="0"
+          style="--zone-fill: #1b4d3e; --zone-opacity: 0;"
+          d="M 242,148 L 316,196 L 284,226 L 222,164 Z" />
+
+    <path id="zone-internal-genitalia"
+          class="ear-zone"
+          data-zone-id="internal-genitalia"
+          data-zone-name="Internal Genitalia"
+          data-selected="false"
+          tabindex="0"
+          style="--zone-fill: #1b4d3e; --zone-opacity: 0;"
+          d="M 392,115 C 418,134 440,158 452,188 L 386,204 L 368,142 Z" />
+
+    <path id="zone-uterus-ovary"
+          class="ear-zone"
+          data-zone-id="uterus-ovary"
+          data-zone-name="Uterus Ovary"
+          data-selected="false"
+          tabindex="0"
+          style="--zone-fill: #1b4d3e; --zone-opacity: 0;"
+          d="M 368,142 L 386,204 L 350,224 L 316,196 Z" />
+
+    <path id="zone-shen-men"
+          class="ear-zone"
+          data-zone-id="shen-men"
+          data-zone-name="Shen Men"
+          data-selected="false"
+          tabindex="0"
+          style="--zone-fill: #1b4d3e; --zone-opacity: 0;"
+          d="M 316,196 L 350,224 L 326,238 L 284,226 Z" />
+
+    <path id="zone-pelvic-cavity"
+          class="ear-zone"
+          data-zone-id="pelvic-cavity"
+          data-zone-name="Pelvic Cavity"
+          data-selected="false"
+          tabindex="0"
+          style="--zone-fill: #1b4d3e; --zone-opacity: 0;"
+          d="M 284,226 L 326,238 L 350,224 L 362,254 L 302,268 Z" />
+
+    <!-- ==================== ANTIHELIX & INFERIOR ANTIHELIX CRUS ==================== -->
+    <path id="zone-sciatic-nerve"
+          class="ear-zone"
+          data-zone-id="sciatic-nerve"
+          data-zone-name="Sciatic Nerve"
+          data-selected="false"
+          tabindex="0"
+          style="--zone-fill: #1b4d3e; --zone-opacity: 0;"
+          d="M 350,224 L 386,204 L 452,188 L 452,248 L 362,276 Z" />
+
+    <path id="zone-buttocks"
+          class="ear-zone"
+          data-zone-id="buttocks"
+          data-zone-name="Buttocks"
+          data-selected="false"
+          tabindex="0"
+          style="--zone-fill: #1b4d3e; --zone-opacity: 0;"
+          d="M 302,268 L 362,254 L 362,276 L 304,296 Z" />
+
+    <path id="zone-lumbar-vertebrae"
+          class="ear-zone"
+          data-zone-id="lumbar-vertebrae"
+          data-zone-name="Lumbar Vertebrae"
+          data-selected="false"
+          tabindex="0"
+          style="--zone-fill: #1b4d3e; --zone-opacity: 0;"
+          d="M 222,164 L 284,226 L 302,268 C 232,292 184,334 156,392 L 119,380 C 138,296 172,222 222,164 Z" />
+
+    <path id="zone-abdomen"
+          class="ear-zone"
+          data-zone-id="abdomen"
+          data-zone-name="Abdomen"
+          data-selected="false"
+          tabindex="0"
+          style="--zone-fill: #1b4d3e; --zone-opacity: 0;"
+          d="M 302,268 L 304,296 C 248,318 214,356 196,408 L 156,392 C 184,334 232,292 302,268 Z" />
+
+    <path id="zone-thoracic-vertebrae"
+          class="ear-zone"
+          data-zone-id="thoracic-vertebrae"
+          data-zone-name="Thoracic Vertebrae"
+          data-selected="false"
+          tabindex="0"
+          style="--zone-fill: #1b4d3e; --zone-opacity: 0;"
+          d="M 119,380 L 156,392 C 145,452 148,510 162,566 L 126,562 C 116,502 113,440 119,380 Z" />
+
+    <path id="zone-chest"
+          class="ear-zone"
+          data-zone-id="chest"
+          data-zone-name="Chest"
+          data-selected="false"
+          tabindex="0"
+          style="--zone-fill: #1b4d3e; --zone-opacity: 0;"
+          d="M 156,392 L 196,408 C 185,462 186,514 198,564 L 162,566 C 148,510 145,452 156,392 Z" />
+
+    <path id="zone-cervical-vertebrae"
+          class="ear-zone"
+          data-zone-id="cervical-vertebrae"
+          data-zone-name="Cervical Vertebrae"
+          data-selected="false"
+          tabindex="0"
+          style="--zone-fill: #1b4d3e; --zone-opacity: 0;"
+          d="M 126,562 L 198,564 C 206,592 218,616 234,634 L 166,688 C 146,652 134,608 126,562 Z" />
+
+    <!-- ==================== CYMBA CONCHAE & DIGESTIVE / URINARY ZONES ==================== -->
+    <path id="zone-bladder"
+          class="ear-zone"
+          data-zone-id="bladder"
+          data-zone-name="Bladder"
+          data-selected="false"
+          tabindex="0"
+          style="--zone-fill: #1b4d3e; --zone-opacity: 0;"
+          d="M 362,276 L 452,248 L 446,288 L 424,330 L 372,334 Z" />
+
+    <path id="zone-kidney"
+          class="ear-zone"
+          data-zone-id="kidney"
+          data-zone-name="Kidney"
+          data-selected="false"
+          tabindex="0"
+          style="--zone-fill: #1b4d3e; --zone-opacity: 0;"
+          d="M 304,296 L 362,276 L 372,334 L 314,352 Z" />
+
+    <path id="zone-pancreas-gall-bladder"
+          class="ear-zone"
+          data-zone-id="pancreas-gall-bladder"
+          data-zone-name="Pancreas-Gall Bladder"
+          data-selected="false"
+          tabindex="0"
+          style="--zone-fill: #1b4d3e; --zone-opacity: 0;"
+          d="M 234,344 L 304,296 L 314,352 L 248,382 Z" />
+
+    <path id="zone-liver"
+          class="ear-zone"
+          data-zone-id="liver"
+          data-zone-name="Liver"
+          data-selected="false"
+          tabindex="0"
+          style="--zone-fill: #1b4d3e; --zone-opacity: 0;"
+          d="M 196,408 C 204,380 218,358 234,344 L 248,382 C 232,402 222,424 220,446 L 188,444 Z" />
+
+    <path id="zone-large-intestine"
+          class="ear-zone"
+          data-zone-id="large-intestine"
+          data-zone-name="Large Intestine"
+          data-selected="false"
+          tabindex="0"
+          style="--zone-fill: #1b4d3e; --zone-opacity: 0;"
+          d="M 372,334 L 424,330 L 442,374 L 382,390 Z" />
+
+    <path id="zone-small-intestine"
+          class="ear-zone"
+          data-zone-id="small-intestine"
+          data-zone-name="Small Intestine"
+          data-selected="false"
+          tabindex="0"
+          style="--zone-fill: #1b4d3e; --zone-opacity: 0;"
+          d="M 314,352 L 372,334 L 382,390 L 320,404 Z" />
+
+    <path id="zone-duodenum"
+          class="ear-zone"
+          data-zone-id="duodenum"
+          data-zone-name="Duodenum"
+          data-selected="false"
+          tabindex="0"
+          style="--zone-fill: #1b4d3e; --zone-opacity: 0;"
+          d="M 248,382 L 314,352 L 320,404 L 254,422 Z" />
+
+    <!-- ==================== HELIX CRUS & SURROUNDING GI TRACT ==================== -->
+    <path id="zone-rectum"
+          class="ear-zone"
+          data-zone-id="rectum"
+          data-zone-name="Rectum"
+          data-selected="false"
+          tabindex="0"
+          style="--zone-fill: #1b4d3e; --zone-opacity: 0;"
+          d="M 366,404 L 442,374 L 452,414 L 376,442 Z" />
+
+    <path id="zone-diaphragm"
+          class="ear-zone"
+          data-zone-id="diaphragm"
+          data-zone-name="Diaphragm"
+          data-selected="false"
+          tabindex="0"
+          style="--zone-fill: #1b4d3e; --zone-opacity: 0;"
+          d="M 262,434 L 366,404 L 376,442 L 268,468 Z" />
+
+    <path id="zone-stomach"
+          class="ear-zone"
+          data-zone-id="stomach"
+          data-zone-name="Stomach"
+          data-selected="false"
+          tabindex="0"
+          style="--zone-fill: #1b4d3e; --zone-opacity: 0;"
+          d="M 220,446 L 254,422 L 268,468 L 262,504 L 222,492 Z" />
+
+    <path id="zone-spleen"
+          class="ear-zone"
+          data-zone-id="spleen"
+          data-zone-name="Spleen"
+          data-selected="false"
+          tabindex="0"
+          style="--zone-fill: #1b4d3e; --zone-opacity: 0;"
+          d="M 188,444 L 220,446 L 222,492 L 234,564 L 198,564 C 186,518 184,480 188,444 Z" />
+
+    <path id="zone-cardia"
+          class="ear-zone"
+          data-zone-id="cardia"
+          data-zone-name="Cardia"
+          data-selected="false"
+          tabindex="0"
+          style="--zone-fill: #1b4d3e; --zone-opacity: 0;"
+          d="M 268,468 L 310,458 L 312,506 L 262,504 Z" />
+
+    <path id="zone-esophagus"
+          class="ear-zone"
+          data-zone-id="esophagus"
+          data-zone-name="Esophagus"
+          data-selected="false"
+          tabindex="0"
+          style="--zone-fill: #1b4d3e; --zone-opacity: 0;"
+          d="M 310,458 L 354,448 L 354,502 L 312,506 Z" />
+
+    <path id="zone-mouth"
+          class="ear-zone"
+          data-zone-id="mouth"
+          data-zone-name="Mouth"
+          data-selected="false"
+          tabindex="0"
+          style="--zone-fill: #1b4d3e; --zone-opacity: 0;"
+          d="M 354,448 L 392,438 L 390,496 L 354,502 Z" />
+
+    <!-- ==================== CAVUM CONCHAE, TRAGUS & ANTITRAGUS ==================== -->
+    <path id="zone-lungs"
+          class="ear-zone"
+          data-zone-id="lungs"
+          data-zone-name="Lungs"
+          data-selected="false"
+          tabindex="0"
+          style="--zone-fill: #1b4d3e; --zone-opacity: 0;"
+          d="M 222,492 L 262,504 L 354,502 L 354,536 L 284,536 C 266,536 254,548 254,564 C 254,580 266,592 284,592 L 354,592 L 354,606 L 234,634 C 224,590 220,540 222,492 Z" />
+
+    <path id="zone-heart"
+          class="ear-zone"
+          data-zone-id="heart"
+          data-zone-name="Heart"
+          data-selected="false"
+          tabindex="0"
+          style="--zone-fill: #1b4d3e; --zone-opacity: 0;"
+          d="M 284,536 A 28,28 0 1,1 283.9,536 Z" />
+
+    <path id="zone-trachea"
+          class="ear-zone"
+          data-zone-id="trachea"
+          data-zone-name="Trachea"
+          data-selected="false"
+          tabindex="0"
+          style="--zone-fill: #1b4d3e; --zone-opacity: 0;"
+          d="M 284,536 L 368,536 L 368,592 L 284,592 C 300,592 312,580 312,564 C 312,548 300,536 284,536 Z" />
+
+    <path id="zone-external-nose"
+          class="ear-zone"
+          data-zone-id="external-nose"
+          data-zone-name="External Nose"
+          data-selected="false"
+          tabindex="0"
+          style="--zone-fill: #1b4d3e; --zone-opacity: 0;"
+          d="M 390,468 L 444,468 L 444,572 L 382,572 L 392,522 Z" />
+
+    <path id="zone-adrenal-gland"
+          class="ear-zone"
+          data-zone-id="adrenal-gland"
+          data-zone-name="Adrenal Gland"
+          data-selected="false"
+          tabindex="0"
+          style="--zone-fill: #1b4d3e; --zone-opacity: 0;"
+          d="M 382,572 L 444,572 L 444,618 L 368,618 Z" />
+
+    <path id="zone-brain"
+          class="ear-zone"
+          data-zone-id="brain"
+          data-zone-name="Brain"
+          data-selected="false"
+          tabindex="0"
+          style="--zone-fill: #1b4d3e; --zone-opacity: 0;"
+          d="M 234,634 L 288,618 L 316,646 L 234,656 Z" />
+
+    <path id="zone-sanjiao"
+          class="ear-zone"
+          data-zone-id="sanjiao"
+          data-zone-name="Sanjiao"
+          data-selected="false"
+          tabindex="0"
+          style="--zone-fill: #1b4d3e; --zone-opacity: 0;"
+          d="M 288,618 L 354,606 L 366,644 L 316,646 Z" />
+
+    <path id="zone-endocrine"
+          class="ear-zone"
+          data-zone-id="endocrine"
+          data-zone-name="Endocrine"
+          data-selected="false"
+          tabindex="0"
+          style="--zone-fill: #1b4d3e; --zone-opacity: 0;"
+          d="M 316,646 L 366,644 L 382,698 L 336,698 Z" />
+
+    <!-- ==================== ANTITRAGUS & EAR LOBE GRID (ZONES 1–9) ==================== -->
+    <path id="zone-occiput"
+          class="ear-zone"
+          data-zone-id="occiput"
+          data-zone-name="Occiput"
+          data-selected="false"
+          tabindex="0"
+          style="--zone-fill: #1b4d3e; --zone-opacity: 0;"
+          d="M 116,718 L 234,634 L 234,718 Z" />
+
+    <path id="zone-temple"
+          class="ear-zone"
+          data-zone-id="temple"
+          data-zone-name="Temple"
+          data-selected="false"
+          tabindex="0"
+          style="--zone-fill: #1b4d3e; --zone-opacity: 0;"
+          d="M 234,656 L 296,656 L 296,718 L 234,718 Z" />
+
+    <path id="zone-forehead"
+          class="ear-zone"
+          data-zone-id="forehead"
+          data-zone-name="Forehead"
+          data-selected="false"
+          tabindex="0"
+          style="--zone-fill: #1b4d3e; --zone-opacity: 0;"
+          d="M 296,656 L 336,698 L 336,718 L 296,718 Z" />
+
+    <!-- Lobe Grid Row 1: Throat (3), Tongue (2), Teeth (1) -->
+    <path id="zone-throat"
+          class="ear-zone"
+          data-zone-id="throat"
+          data-zone-name="Throat"
+          data-selected="false"
+          tabindex="0"
+          style="--zone-fill: #1b4d3e; --zone-opacity: 0;"
+          d="M 116,718 L 234,718 L 234,768 C 222,768 214,782 212,796 L 146,796 C 134,770 124,744 116,718 Z" />
+
+    <path id="zone-tongue"
+          class="ear-zone"
+          data-zone-id="tongue"
+          data-zone-name="Tongue"
+          data-selected="false"
+          tabindex="0"
+          style="--zone-fill: #1b4d3e; --zone-opacity: 0;"
+          d="M 234,718 L 326,718 L 326,796 L 256,796 C 254,782 246,768 234,768 Z" />
+
+    <path id="zone-teeth"
+          class="ear-zone"
+          data-zone-id="teeth"
+          data-zone-name="Teeth"
+          data-selected="false"
+          tabindex="0"
+          style="--zone-fill: #1b4d3e; --zone-opacity: 0;"
+          d="M 326,718 L 436,718 C 430,746 422,772 414,796 L 326,796 Z" />
+
+    <!-- Lobe Grid Row 2: Internal Ear & H5 (6), Cheek (5/6 Oval), Eye (5/4) -->
+    <path id="zone-internal-ear"
+          class="ear-zone"
+          data-zone-id="internal-ear"
+          data-zone-name="Internal Ear"
+          data-selected="false"
+          tabindex="0"
+          style="--zone-fill: #1b4d3e; --zone-opacity: 0;"
+          d="M 146,796 L 212,796 C 210,814 210,836 214,854 L 182,854 C 166,836 154,816 146,796 Z" />
+
+    <path id="zone-cheek"
+          class="ear-zone"
+          data-zone-id="cheek"
+          data-zone-name="Cheek"
+          data-selected="false"
+          tabindex="0"
+          style="--zone-fill: #1b4d3e; --zone-opacity: 0;"
+          d="M 234,768 C 248,768 258,790 258,818 C 258,846 248,868 234,868 C 220,868 210,846 210,818 C 210,790 220,768 234,768 Z" />
+
+    <path id="zone-eye"
+          class="ear-zone"
+          data-zone-id="eye"
+          data-zone-name="Eye"
+          data-selected="false"
+          tabindex="0"
+          style="--zone-fill: #1b4d3e; --zone-opacity: 0;"
+          d="M 256,796 L 326,796 L 326,868 L 234,868 C 248,868 258,846 258,818 C 258,809 257,802 256,796 Z" />
+
+    <path id="zone-lobe-anterior-middle"
+          class="ear-zone"
+          data-zone-id="lobe-zone-4"
+          data-zone-name="Anterior Middle Lobe (Zone 4)"
+          data-selected="false"
+          tabindex="0"
+          style="--zone-fill: #1b4d3e; --zone-opacity: 0;"
+          d="M 326,796 L 414,796 C 410,822 406,846 402,868 L 326,868 Z" />
+
+    <!-- Lobe Grid Row 3: Posterior Lower Lobe (9), Tonsil & H6 (8), Anterior Lower Lobe (7) -->
+    <path id="zone-lobe-posterior-lower"
+          class="ear-zone"
+          data-zone-id="lobe-zone-9"
+          data-zone-name="Posterior Lower Lobe (Zone 9)"
+          data-selected="false"
+          tabindex="0"
+          style="--zone-fill: #1b4d3e; --zone-opacity: 0;"
+          d="M 182,854 L 214,854 C 218,862 225,868 234,868 L 234,920 C 206,906 188,882 182,854 Z" />
+
+    <path id="zone-tonsil"
+          class="ear-zone"
+          data-zone-id="tonsil"
+          data-zone-name="Tonsil"
+          data-selected="false"
+          tabindex="0"
+          style="--zone-fill: #1b4d3e; --zone-opacity: 0;"
+          d="M 234,868 L 326,868 L 326,932 C 296,942 260,934 234,920 Z" />
+
+    <path id="zone-lobe-anterior-lower"
+          class="ear-zone"
+          data-zone-id="lobe-zone-7"
+          data-zone-name="Anterior Lower Lobe (Zone 7)"
+          data-selected="false"
+          tabindex="0"
+          style="--zone-fill: #1b4d3e; --zone-opacity: 0;"
+          d="M 326,868 L 402,868 C 392,898 366,920 326,932 Z" />
+
+  </g>
+</svg>

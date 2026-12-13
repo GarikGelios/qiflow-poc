@@ -4,6 +4,7 @@ import { renderDiagnoses } from "./views/view-diagnoses.js";
 import { renderHub } from "./views/view-hub.js";
 import { renderIntake } from "./views/view-intake.js";
 import { renderAnalysis } from "./views/view-analysis.js";
+import { initializeEarZoneIndex } from "./data/ear-zones.js";
 
 const SCREEN_TITLES = {
   diagnoses: "Known Diagnoses",
@@ -95,7 +96,7 @@ function renderScreen(screen) {
     return;
   }
   if (screen === "analysis") {
-    renderAnalysis(appRoot, {
+    activeViewCleanup = renderAnalysis(appRoot, {
       onBack: () => navigateTo("camera"),
       onRetake: () => navigateTo("camera"),
       onConfirm: () => navigateTo("map"),
@@ -110,8 +111,20 @@ function handleRouteChange() {
   renderScreen(screenFromHash());
 }
 
-window.addEventListener("hashchange", handleRouteChange);
-renderScreen(screenFromHash());
+void initializeEarZoneIndex()
+  .then(() => {
+    window.addEventListener("hashchange", handleRouteChange);
+    renderScreen(screenFromHash());
+  })
+  .catch((error) => {
+    console.error("QiFlow ear-zone index could not be loaded.", error);
+    appRoot.innerHTML = `
+      <section class="screen-placeholder card" role="alert">
+        <h1>QiFlow could not start</h1>
+        <p>The ear-zone index could not be loaded. Check the connection and reload the app.</p>
+      </section>
+    `;
+  });
 
 if ("serviceWorker" in navigator && window.location.protocol !== "file:") {
   window.addEventListener("load", () => {
