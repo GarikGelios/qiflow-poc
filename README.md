@@ -18,6 +18,8 @@ QiFlow PoC is a small mobile-first website prototype. It is a non-advisory demon
 
 Do not open `index.html` directly as a file. The app uses JavaScript modules and a service worker, which need a web server. `localhost` is treated as a secure context for local development; camera access on a hosted site requires HTTPS.
 
+If the starting message remains on screen, check your connection and reload. The message cannot appear if the website itself returns an empty page.
+
 ## Test on a phone-sized screen
 
 In Chrome or Edge:
@@ -41,13 +43,15 @@ The controls are designed for touch. The screens may scroll vertically on shorte
 
 ## Try the offline shell
 
-1. Load the app once while online and wait briefly for the service worker to install.
+1. Load the app while online, wait briefly for the service worker to install, and reload once online so the worker controls the page.
 2. In Developer Tools, open the Network panel and select **Offline**.
 3. Reload the page. The cached app shell and implemented screens should still load. Captured photos and verification choices are kept in this browser's localStorage, not in the service-worker cache. Turn Offline off when finished.
 
 ### Refresh an outdated overlay
 
-Reconnect to the internet and reload the app to let its service worker update, then reload again after the update activates. If the old overlay remains in Chrome or Edge, open Developer Tools → **Application** → **Service Workers**, select **Unregister** for this site, and under **Cache Storage** delete only caches named `qiflow-shell-*`. Reload the page online. Do not clear Local Storage if you want to keep saved photos and selections.
+Reconnect to the internet and reload the app to check for an update. A new version waits until all open QiFlow tabs and installed app windows are closed; then reopen the app online. This helps keep an open screen from mixing files from different versions.
+
+If the old overlay remains, first check that the online site and the SVG file load correctly. As a last resort in Chrome or Edge, open Developer Tools → **Application** → **Service Workers**, select **Unregister** for this site, and under **Cache Storage** delete only caches named `qiflow-shell-*`. This removes the offline copy, so do not do it while the online site is returning empty or broken files. Reload the page online. Do not clear Local Storage if you want to keep saved photos and selections.
 
 ## Stored demo data
 
@@ -70,6 +74,7 @@ Symptoms, selections, and a compressed ear photo are saved in this browser's `lo
 index.html
 manifest.json
 sw.js
+sw.test.cjs
 css/
   tokens.css
   base.css
@@ -167,8 +172,12 @@ The router stores the active view’s cleanup callback and calls it before rende
 1. Publish the project root through GitHub Pages (for a project site, the URL is typically `https://<username>.github.io/qiflow-poc/`).
 2. Keep manifest, script, stylesheet, icon, and service-worker URLs relative to the project root. Do not hard-code `/qiflow-poc/`; that breaks custom-domain/root hosting.
 3. Serve over HTTPS. The manifest requests standalone display and portrait orientation. `viewport-fit=cover`, safe-area CSS variables, a `100vh` fallback followed by `100dvh`, and in-flow/sticky actions support mobile browser chrome and device insets.
-4. `sw.js` precaches the current same-origin app shell. Navigation is network-first with the cached `index.html` as an offline fallback; other same-origin GET assets are cache-first and added to the cache when fetched.
-5. The current service-worker cache is `qiflow-shell-v10`. Its app shell includes the ear-zone index JSON, analysis modules, four hub illustration SVGs, the reflexology zone map, and the bundled sample JPEG. Installation requests fresh shell resources rather than reusing the HTTP cache. When changing a precached resource, increment `CACHE_VERSION` in `sw.js` and include new modules/assets in `APP_SHELL`. Activation removes older caches with the `qiflow-shell-` prefix. To troubleshoot a stale overlay, use the cache-refresh steps in Part 1; unregistering and deleting only `qiflow-shell-*` caches leaves localStorage intact. Do not add user state or user-captured media to the service-worker cache; the bundled sample image is a static app asset.
+4. `sw.js` validates all precache responses before installing: it requires HTTP 200, an expected content type, a nonempty body, valid JSON where applicable, and basic HTML/SVG structure. Failed installation leaves the existing worker in place. These checks do not prove JavaScript syntax, image integrity, or that a nonempty response belongs to the intended release.
+5. The current cache is `qiflow-shell-v11`. App-shell requests use validated entries from that version only; other requests are not cached by the worker. Navigation tries the network but uses the cached `index.html` if the response fails validation or differs from the active shell, reducing the risk of mixed shell versions. A missing or invalid active cache entry is an explicit failure, not a network fallback to an unverified version.
+6. Installation requests fresh shell resources rather than reusing the HTTP cache. A new worker waits until existing controlled pages close; it does not force activation or claim open clients. Activation removes older `qiflow-shell-*` caches. When changing a precached resource, increment `CACHE_VERSION` in `sw.js` and include new modules/assets in `APP_SHELL`. The shell includes the ear-zone index JSON, analysis modules, hub SVGs, the reflexology map, and the bundled sample JPEG. Do not add user state or user-captured media to it.
+7. An empty initial HTML response cannot show the startup message, and an empty or missing `sw.js` prevents this worker's protections from running. Fix the hosting response rather than relying on a version bump or cache deletion. The recovery steps in Part 1 preserve localStorage.
+
+Run the focused service-worker tests with `node --test sw.test.cjs` (Node.js is needed only for these tests, not to run the app).
 
 ## Extension points for Phases 2–6
 
